@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f3f4f6;
+      }
+      .star-rating svg {
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+      .star-rating svg.filled {
+        color: #fbbf24; /* Amber-500 */
+      }
+      .star-rating svg.hover-fill {
+        color: #fcd34d; /* Amber-400 */
+      }
+    </style>
+  </head>
+  <body class="flex items-center justify-center min-h-screen p-4 sm:p-6 lg:p-8">
+    <div
+      class="bg-white rounded-2xl shadow-xl overflow-hidden max-w-4xl w-full"
+    >
+      <!-- Cover Image -->
+      <div class="relative h-48 sm:h-64 bg-gray-200">
+        <!-- Placeholder for cover image -->
+        <img
+          src="https://placehold.co/1024x256/2dd4bf/ffffff?text=Cover+Image"
+          onerror="this.onerror=null;this.src='https://placehold.co/1024x256/2dd4bf/ffffff?text=Cover+Image';"
+          alt="Cover Image"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <!-- Profile Content -->
+      <div class="relative px-6 -mt-16 sm:px-8">
+        <!-- Profile Avatar -->
+        <div class="flex justify-center sm:justify-start">
+          <div
+            class="w-32 h-32 sm:w-40 sm:h-40 bg-white p-1 rounded-full shadow-lg border-4 border-white"
+          >
+            <img
+              src="https://placehold.co/160x160/34d399/ffffff?text=Avatar"
+              onerror="this.onerror=null;this.src='https://placehold.co/160x160/34d399/ffffff?text=Avatar';"
+              alt="User Avatar"
+              class="w-full h-full object-cover rounded-full"
+            />
+          </div>
+        </div>
+
+        <!-- User Info -->
+        <div class="text-center sm:text-left mt-4 sm:mt-6">
+          <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">John Doe</h1>
+          <p class="mt-2 text-lg text-gray-600">Web Developer & Designer</p>
+          <p class="mt-4 text-gray-700 max-w-2xl mx-auto sm:mx-0">
+            Passionate about creating beautiful and functional web applications.
+            I love to code, design, and explore new technologies.
+          </p>
+        </div>
+
+        <!-- --- Profile Sections --- -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Social Links/Stats Section -->
+          <div class="bg-gray-50 p-6 rounded-2xl shadow-inner">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">
+              Contact & Social
+            </h2>
+            <ul class="space-y-3">
+              <li class="flex items-center text-gray-700">
+                <svg
+                  class="h-5 w-5 mr-2 text-gray-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  ></path>
+                </svg>
+                <a href="mailto:john.doe@example.com" class="hover:underline"
+                  >john.doe@example.com</a
+                >
+              </li>
+              <li class="flex items-center text-gray-700">
+                <svg
+                  class="h-5 w-5 mr-2 text-gray-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  ></path>
+                </svg>
+                <a href="#" class="hover:underline">Portfolio</a>
+              </li>
+              <li class="flex items-center text-gray-700">
+                <svg
+                  class="h-5 w-5 mr-2 text-gray-500"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M7 10v4h3v7h4v-7h3l1-4h-4V7a1 1 0 011-1h3V2h-3a5 5 0 00-5 5v3H7z"
+                  ></path>
+                </svg>
+                <a href="#" class="hover:underline">Facebook</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Rating and Review Form -->
+          <div class="bg-gray-50 p-6 rounded-2xl shadow-inner">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">
+              Rate & Review
+            </h2>
+
+            <!-- Star Rating Section -->
+            <div class="mb-4">
+              <label class="block text-gray-600 mb-2">Your Rating</label>
+              <div
+                id="star-rating"
+                class="star-rating flex text-gray-400 text-3xl"
+              >
+                <!-- SVG for stars -->
+                <svg
+                  data-rating="1"
+                  class="w-8 h-8 mx-1"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.785.57-1.84-.197-1.54-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                  ></path>
+                </svg>
+                <svg
+                  data-rating="2"
+                  class="w-8 h-8 mx-1"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.785.57-1.84-.197-1.54-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                  ></path>
+                </svg>
+                <svg
+                  data-rating="3"
+                  class="w-8 h-8 mx-1"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.785.57-1.84-.197-1.54-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                  ></path>
+                </svg>
+                <svg
+                  data-rating="4"
+                  class="w-8 h-8 mx-1"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.785.57-1.84-.197-1.54-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                  ></path>
+                </svg>
+                <svg
+                  data-rating="5"
+                  class="w-8 h-8 mx-1"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.785.57-1.84-.197-1.54-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                  ></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Review Text Area -->
+            <form>
+              <label for="review" class="block text-gray-600 mb-2"
+                >Write a Review</label
+              >
+              <textarea
+                id="review"
+                name="review"
+                rows="4"
+                class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+              ></textarea>
+
+              <!-- Submit Button -->
+              <div class="mt-4">
+                <button
+                  type="submit"
+                  class="w-full bg-teal-500 text-white font-semibold py-3 px-6 rounded-lg hover:bg-teal-600 transition duration-300 ease-in-out shadow-md"
+                >
+                  Submit Review
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Additional Sections can be added here -->
+        <div class="mt-8">
+          <h2 class="text-2xl font-semibold text-gray-800">
+            Projects & Experience
+          </h2>
+          <div class="mt-4 space-y-4">
+            <div class="bg-gray-50 p-6 rounded-2xl shadow-inner">
+              <h3 class="text-lg font-medium text-gray-900">Project Alpha</h3>
+              <p class="mt-1 text-gray-600">
+                A web application for project management built with React and
+                Node.js.
+              </p>
+            </div>
+            <div class="bg-gray-50 p-6 rounded-2xl shadow-inner">
+              <h3 class="text-lg font-medium text-gray-900">Freelance Work</h3>
+              <p class="mt-1 text-gray-600">
+                Delivered custom websites for various clients, focusing on clean
+                design and performance.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6">
+        <!-- Footer or other content can go here -->
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const starRatingContainer = document.getElementById("star-rating");
+        const stars = starRatingContainer.querySelectorAll("svg");
+        let currentRating = 0;
+
+        // Function to fill stars based on a given rating
+        function fillStars(rating) {
+          stars.forEach((star, index) => {
+            if (index < rating) {
+              star.classList.add("filled");
+            } else {
+              star.classList.remove("filled");
+            }
+          });
+        }
+
+        // Mouse enter event to show hover fill
+        starRatingContainer.addEventListener("mouseover", e => {
+          const hoveredStar = e.target.closest("svg");
+          if (hoveredStar) {
+            const rating = parseInt(hoveredStar.getAttribute("data-rating"));
+            stars.forEach((star, index) => {
+              if (index < rating) {
+                star.classList.add("hover-fill");
+              } else {
+                star.classList.remove("hover-fill");
+              }
+            });
+          }
+        });
+
+        // Mouse leave event to reset hover fill
+        starRatingContainer.addEventListener("mouseleave", () => {
+          stars.forEach(star => {
+            star.classList.remove("hover-fill");
+          });
+          fillStars(currentRating); // Reset to the selected rating
+        });
+
+        // Click event to select the rating
+        starRatingContainer.addEventListener("click", e => {
+          const clickedStar = e.target.closest("svg");
+          if (clickedStar) {
+            currentRating = parseInt(clickedStar.getAttribute("data-rating"));
+            fillStars(currentRating);
+            console.log(`User selected a rating of: ${currentRating}`);
+          }
+        });
+
+        // Initial state (e.g., if you have a pre-selected rating)
+        // For example, to set an initial rating of 3.5
+        // currentRating = 3.5;
+        // fillStars(Math.ceil(currentRating));
+      });
+    </script>
+  </body>
+</html>
